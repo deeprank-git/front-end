@@ -1,4 +1,8 @@
 "use client";
+export function EmployeeTasksPage() {
+  return <TasksDashboard userRole="employee" />;
+}
+
 import { useState, useEffect } from "react";
 import { useNotifications } from "../../../components/NotificationContext";
 
@@ -11,8 +15,8 @@ const assignedToMeInitial = [
     progress: 1, locked: false, priority: "HIGH",
     description: "Migrate legacy auth tokens to the new perception engine for improved security and low-latency validation. Ensure backward compatibility for the transition period.",
     attachments: [
-      { name: "auth_spec_v2.pdf",          date: "OCT 21", size: "2.4MB" },
-      { name: "architecture_diagram.png",  date: "OCT 21", size: "5.1MB" },
+      { name: "auth_spec_v2.pdf", date: "OCT 21", size: "2.4MB" },
+      { name: "architecture_diagram.png", date: "OCT 21", size: "5.1MB" },
     ],
     lastActivity: "15m ago",
   },
@@ -47,10 +51,10 @@ const assignedToMeInitial = [
 ];
 
 const assignedByMeInitial = [
-  { id: 1, name: "API Endpoint Integration",    assignedTo: "Sarah Chen",    priority: "HIGH",   status: "IN PROGRESS",    dueDate: "Oct 24, 2024", lastUpdate: "Started 2 hours ago",  description: "Integrate the new REST API endpoints into the frontend services. Ensure proper error handling, rate limiting awareness, and response caching where applicable." },
-  { id: 2, name: "Q4 Design System Update",     assignedTo: "Alex Rivera",   priority: "MEDIUM", status: "PENDING REVIEW", dueDate: "Oct 28, 2024", lastUpdate: "Submitted 15m ago",    description: "Refresh the Q4 design tokens, update color palette to meet new brand guidelines, and audit all components for consistency across light and dark modes." },
-  { id: 3, name: "Security Audit - AWS Layer",  assignedTo: "Jordan Smith",  priority: "HIGH",   status: "ASSIGNED",       dueDate: "Nov 02, 2024", lastUpdate: "Created yesterday",    description: "Perform a full security audit of the AWS infrastructure layer — IAM policies, S3 bucket permissions, VPC configurations, and CloudTrail logs." },
-  { id: 4, name: "Compliance Document Review",  assignedTo: "Lisa Miller",   priority: "LOW",    status: "COMPLETED",      dueDate: "Oct 20, 2024", lastUpdate: "Finished 4 hours ago", description: "Review all compliance documents against the updated regulatory requirements and flag any discrepancies for legal sign-off." },
+  { id: 1, name: "API Endpoint Integration", assignedTo: "Sarah Chen", priority: "HIGH", status: "IN PROGRESS", dueDate: "Oct 24, 2024", lastUpdate: "Started 2 hours ago", description: "Integrate the new REST API endpoints into the frontend services. Ensure proper error handling, rate limiting awareness, and response caching where applicable." },
+  { id: 2, name: "Q4 Design System Update", assignedTo: "Alex Rivera", priority: "MEDIUM", status: "PENDING REVIEW", dueDate: "Oct 28, 2024", lastUpdate: "Submitted 15m ago", description: "Refresh the Q4 design tokens, update color palette to meet new brand guidelines, and audit all components for consistency across light and dark modes." },
+  { id: 3, name: "Security Audit - AWS Layer", assignedTo: "Jordan Smith", priority: "HIGH", status: "ASSIGNED", dueDate: "Nov 02, 2024", lastUpdate: "Created yesterday", description: "Perform a full security audit of the AWS infrastructure layer — IAM policies, S3 bucket permissions, VPC configurations, and CloudTrail logs." },
+  { id: 4, name: "Compliance Document Review", assignedTo: "Lisa Miller", priority: "LOW", status: "COMPLETED", dueDate: "Oct 20, 2024", lastUpdate: "Finished 4 hours ago", description: "Review all compliance documents against the updated regulatory requirements and flag any discrepancies for legal sign-off." },
 ];
 
 const formatDate = (iso) => {
@@ -69,16 +73,16 @@ const avatarColor = (name) => {
 };
 
 const statusStyle = {
-  "ASSIGNED":       "bg-blue-50 text-blue-600 border border-blue-200",
-  "IN PROGRESS":    "bg-cyan-50 text-cyan-600 border border-cyan-200",
+  "ASSIGNED": "bg-blue-50 text-blue-600 border border-blue-200",
+  "IN PROGRESS": "bg-cyan-50 text-cyan-600 border border-cyan-200",
   "PENDING REVIEW": "bg-yellow-50 text-yellow-600 border border-yellow-200",
-  "COMPLETED":      "bg-green-50 text-green-600 border border-green-200",
+  "COMPLETED": "bg-green-50 text-green-600 border border-green-200",
 };
 
 const priorityStyle = {
-  HIGH:   { dot: "bg-red-500",    text: "text-red-500",    badge: "bg-red-50 text-red-600 border border-red-200"    },
+  HIGH: { dot: "bg-red-500", text: "text-red-500", badge: "bg-red-50 text-red-600 border border-red-200" },
   MEDIUM: { dot: "bg-yellow-400", text: "text-yellow-500", badge: "bg-yellow-50 text-yellow-600 border border-yellow-200" },
-  LOW:    { dot: "bg-blue-400",   text: "text-blue-500",   badge: "bg-blue-50 text-blue-600 border border-blue-200" },
+  LOW: { dot: "bg-blue-400", text: "text-blue-500", badge: "bg-blue-50 text-blue-600 border border-blue-200" },
 };
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -113,9 +117,9 @@ const fileIcon = (
 );
 
 const statusPills = [
-  { label: "In Progress",       value: "IN PROGRESS"    },
+  { label: "In Progress", value: "IN PROGRESS" },
   { label: "Submit for Review", value: "PENDING REVIEW" },
-  { label: "Mark Complete",     value: "COMPLETED"      },
+  { label: "Mark Complete", value: "COMPLETED" },
 ];
 
 const TaskDetailPanel = ({ task, onClose, onSubmit }) => {
@@ -194,11 +198,10 @@ const TaskDetailPanel = ({ task, onClose, onSubmit }) => {
                     <button
                       key={value}
                       onClick={() => onSubmit(task.id, value)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                        task.status === value
-                          ? "bg-blue-600 text-white border-blue-600"
-                          : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-600 hover:shadow-sm"
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${task.status === value
+                        ? "bg-blue-600 text-white border-blue-600"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-600 hover:shadow-sm"
+                        }`}
                     >
                       {label}
                     </button>
@@ -254,23 +257,23 @@ const TaskDetailPanel = ({ task, onClose, onSubmit }) => {
 // ─── Assign New Task Modal ────────────────────────────────────────────────────
 
 const priorityOptions = [
-  { label: "High",   dot: "bg-red-500"    },
+  { label: "High", dot: "bg-red-500" },
   { label: "Medium", dot: "bg-yellow-400" },
-  { label: "Low",    dot: "bg-blue-400"   },
+  { label: "Low", dot: "bg-blue-400" },
 ];
 
 const employeeList = ["Alex Rivera", "Sarah Chen", "Jordan Smith", "Lisa Miller", "Marcus Wright", "Kyle B."];
 
 const AssignNewTaskModal = ({ onClose, onAssign }) => {
-  const [assignees,    setAssignees]    = useState([]);
-  const [search,       setSearch]       = useState("");
-  const [taskTitle,    setTaskTitle]    = useState("");
-  const [description,  setDescription]  = useState("");
-  const [priority,     setPriority]     = useState("Medium");
-  const [dueDate,      setDueDate]      = useState("2024-10-24");
+  const [assignees, setAssignees] = useState([]);
+  const [search, setSearch] = useState("");
+  const [taskTitle, setTaskTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [priority, setPriority] = useState("Medium");
+  const [dueDate, setDueDate] = useState("2024-10-24");
   const [priorityOpen, setPriorityOpen] = useState(false);
-  const [errors,       setErrors]       = useState({});
-  const [animate,      setAnimate]      = useState(false);
+  const [errors, setErrors] = useState({});
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setAnimate(true), 10);
@@ -283,24 +286,24 @@ const AssignNewTaskModal = ({ onClose, onAssign }) => {
     (e) => e.toLowerCase().includes(search.toLowerCase()) && !assignees.includes(e)
   );
 
-  const addAssignee    = (name) => { setAssignees([...assignees, name]); setSearch(""); };
+  const addAssignee = (name) => { setAssignees([...assignees, name]); setSearch(""); };
   const removeAssignee = (name) => setAssignees(assignees.filter((a) => a !== name));
-  const currentDot     = priorityOptions.find((p) => p.label === priority)?.dot ?? "bg-yellow-400";
+  const currentDot = priorityOptions.find((p) => p.label === priority)?.dot ?? "bg-yellow-400";
 
   const handleSubmit = () => {
     const errs = {};
     if (assignees.length === 0) errs.assignees = "Please select at least one employee.";
-    if (!taskTitle.trim())      errs.taskTitle  = "Task title is required.";
+    if (!taskTitle.trim()) errs.taskTitle = "Task title is required.";
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
 
     onAssign({
-      id:          Date.now(),
-      name:        taskTitle.trim(),
-      assignedTo:  assignees[0],
-      priority:    priority.toUpperCase(),
-      status:      "ASSIGNED",
-      dueDate:     formatDate(dueDate),
-      lastUpdate:  "Just now",
+      id: Date.now(),
+      name: taskTitle.trim(),
+      assignedTo: assignees[0],
+      priority: priority.toUpperCase(),
+      status: "ASSIGNED",
+      dueDate: formatDate(dueDate),
+      lastUpdate: "Just now",
       description: description.trim() || "No description provided.",
     });
   };
@@ -436,22 +439,22 @@ const AssignNewTaskModal = ({ onClose, onAssign }) => {
 // ─── Assigned to Me Tab ───────────────────────────────────────────────────────
 
 const statusLabels = {
-  "IN PROGRESS":    "Task marked as In Progress",
+  "IN PROGRESS": "Task marked as In Progress",
   "PENDING REVIEW": "Task submitted for Review",
-  "COMPLETED":      "Task marked as Complete",
+  "COMPLETED": "Task marked as Complete",
 };
 
 const statusDots = {
-  "IN PROGRESS":    "bg-blue-500",
+  "IN PROGRESS": "bg-blue-500",
   "PENDING REVIEW": "bg-yellow-400",
-  "COMPLETED":      "bg-green-500",
+  "COMPLETED": "bg-green-500",
 };
 
 const AssignedToMe = () => {
-  const [tasks, setTasks]               = useState(assignedToMeInitial);
+  const [tasks, setTasks] = useState(assignedToMeInitial);
   const [selectedTask, setSelectedTask] = useState(null);
-  const [toast, setToast]               = useState(null);
-  const { addNotification }             = useNotifications() ?? {};
+  const [toast, setToast] = useState(null);
+  const { addNotification } = useNotifications() ?? {};
 
   const handleSubmit = (id, newStatus) => {
     const task = tasks.find((t) => t.id === id);
@@ -637,10 +640,10 @@ const AssignedByMeDetailPanel = ({ task, onClose }) => {
 // ─── Assigned by Me Tab ───────────────────────────────────────────────────────
 
 const AssignedByMe = () => {
-  const [modalOpen, setModalOpen]       = useState(false);
-  const [tasks, setTasks]               = useState(assignedByMeInitial);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [tasks, setTasks] = useState(assignedByMeInitial);
   const [selectedTask, setSelectedTask] = useState(null);
-  const { addNotification }             = useNotifications() ?? {};
+  const { addNotification } = useNotifications() ?? {};
 
   const handleAssign = (task) => {
     setTasks((prev) => [task, ...prev]);

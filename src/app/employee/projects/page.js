@@ -1,5 +1,6 @@
 "use client";
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -26,8 +27,8 @@ const ONGOING = [
     ],
     myTasks: [
       { name: "Initial Sensor Calibration Tests", status: "Completed", done: true },
-      { name: "Optimize Low-Light Raycasting",    status: "In Progress", done: false },
-      { name: "Occlusion Accuracy Audit",         status: "Pending",    done: false },
+      { name: "Optimize Low-Light Raycasting", status: "In Progress", done: false },
+      { name: "Occlusion Accuracy Audit", status: "Pending", done: false },
     ],
   },
   {
@@ -44,14 +45,14 @@ const ONGOING = [
     dueDate: "Dec 02, 2024",
     rawDue: "2024-12-02",
     members: [
-      { name: "Alex M.",   color: "bg-purple-500"  },
+      { name: "Alex M.", color: "bg-purple-500" },
       { name: "Jordan D.", color: "bg-emerald-500" },
     ],
     myTasks: [
-      { name: "Protocol Design Document",     status: "Completed",  done: true  },
-      { name: "Multi-region Sync Layer",      status: "Completed",  done: true  },
-      { name: "Conflict Resolution Engine",   status: "In Progress", done: false },
-      { name: "Latency Benchmarking",         status: "Pending",    done: false },
+      { name: "Protocol Design Document", status: "Completed", done: true },
+      { name: "Multi-region Sync Layer", status: "Completed", done: true },
+      { name: "Conflict Resolution Engine", status: "In Progress", done: false },
+      { name: "Latency Benchmarking", status: "Pending", done: false },
     ],
   },
   {
@@ -68,15 +69,15 @@ const ONGOING = [
     dueDate: "Nov 28, 2024",
     rawDue: "2024-11-28",
     members: [
-      { name: "Sarah K.", color: "bg-blue-500"    },
-      { name: "Chen W.",  color: "bg-orange-500"  },
-      { name: "Priya S.", color: "bg-pink-500"    },
-      { name: "Marcus W.",color: "bg-red-500"     },
+      { name: "Sarah K.", color: "bg-blue-500" },
+      { name: "Chen W.", color: "bg-orange-500" },
+      { name: "Priya S.", color: "bg-pink-500" },
+      { name: "Marcus W.", color: "bg-red-500" },
     ],
     myTasks: [
-      { name: "Hardware Driver Audit",    status: "Completed",  done: true  },
-      { name: "Firmware Latency Patch",   status: "In Progress", done: false },
-      { name: "SDK Integration Tests",    status: "Pending",    done: false },
+      { name: "Hardware Driver Audit", status: "Completed", done: true },
+      { name: "Firmware Latency Patch", status: "In Progress", done: false },
+      { name: "SDK Integration Tests", status: "Pending", done: false },
     ],
   },
   {
@@ -96,11 +97,11 @@ const ONGOING = [
       { name: "Jordan D.", color: "bg-emerald-500" },
     ],
     myTasks: [
-      { name: "Core Component Set",     status: "Completed",  done: true  },
-      { name: "Dark Mode Tokens",       status: "Completed",  done: true  },
-      { name: "Motion Design System",   status: "Completed",  done: true  },
-      { name: "Accessibility Audit",    status: "In Progress", done: false },
-      { name: "Documentation Site",     status: "Pending",    done: false },
+      { name: "Core Component Set", status: "Completed", done: true },
+      { name: "Dark Mode Tokens", status: "Completed", done: true },
+      { name: "Motion Design System", status: "Completed", done: true },
+      { name: "Accessibility Audit", status: "In Progress", done: false },
+      { name: "Documentation Site", status: "Pending", done: false },
     ],
   },
 ];
@@ -120,14 +121,14 @@ const COMPLETED_PROJECTS = [
     dueDate: "Sep 30, 2024",
     rawDue: "2024-09-30",
     members: [
-      { name: "Sarah K.", color: "bg-blue-500"   },
-      { name: "Alex M.",  color: "bg-purple-500" },
+      { name: "Sarah K.", color: "bg-blue-500" },
+      { name: "Alex M.", color: "bg-purple-500" },
     ],
     myTasks: [
-      { name: "New Chart Component Library",   status: "Completed", done: true },
-      { name: "Real-time Filter Engine",       status: "Completed", done: true },
-      { name: "Export Module (CSV/PDF)",       status: "Completed", done: true },
-      { name: "Metrics API Unification",       status: "Completed", done: true },
+      { name: "New Chart Component Library", status: "Completed", done: true },
+      { name: "Real-time Filter Engine", status: "Completed", done: true },
+      { name: "Export Module (CSV/PDF)", status: "Completed", done: true },
+      { name: "Metrics API Unification", status: "Completed", done: true },
     ],
   },
   {
@@ -144,15 +145,15 @@ const COMPLETED_PROJECTS = [
     dueDate: "Aug 20, 2024",
     rawDue: "2024-08-20",
     members: [
-      { name: "Priya S.",  color: "bg-pink-500"    },
+      { name: "Priya S.", color: "bg-pink-500" },
       { name: "Jordan D.", color: "bg-emerald-500" },
-      { name: "Kyle B.",   color: "bg-teal-500"    },
+      { name: "Kyle B.", color: "bg-teal-500" },
     ],
     myTasks: [
-      { name: "UX Flow Audit",          status: "Completed", done: true },
-      { name: "Smart Defaults Module",  status: "Completed", done: true },
-      { name: "Progress Indicator UI",  status: "Completed", done: true },
-      { name: "A/B Test & Rollout",     status: "Completed", done: true },
+      { name: "UX Flow Audit", status: "Completed", done: true },
+      { name: "Smart Defaults Module", status: "Completed", done: true },
+      { name: "Progress Indicator UI", status: "Completed", done: true },
+      { name: "A/B Test & Rollout", status: "Completed", done: true },
     ],
   },
 ];
@@ -160,185 +161,33 @@ const COMPLETED_PROJECTS = [
 // ─── Config maps ──────────────────────────────────────────────────────────────
 
 const statusCfg = {
-  ACTIVE:    { dot: "bg-green-400",  label: "Active",    bg: "bg-green-50",  text: "text-green-700"  },
-  DELAYED:   { dot: "bg-amber-400",  label: "Delayed",   bg: "bg-amber-50",  text: "text-amber-700"  },
-  COMPLETED: { dot: "bg-blue-400",   label: "Completed", bg: "bg-blue-50",   text: "text-blue-700"   },
+  ACTIVE: { dot: "bg-green-400", label: "Active", bg: "bg-green-50", text: "text-green-700" },
+  DELAYED: { dot: "bg-amber-400", label: "Delayed", bg: "bg-amber-50", text: "text-amber-700" },
+  COMPLETED: { dot: "bg-blue-400", label: "Completed", bg: "bg-blue-50", text: "text-blue-700" },
 };
 
 const priorityCfg = {
-  High:   { bg: "bg-red-50",    text: "text-red-500"    },
+  High: { bg: "bg-red-50", text: "text-red-500" },
   Medium: { bg: "bg-yellow-50", text: "text-yellow-600" },
-  Low:    { bg: "bg-blue-50",   text: "text-blue-600"   },
+  Low: { bg: "bg-blue-50", text: "text-blue-600" },
 };
 
 const taskStatusCfg = {
-  "Completed":   { text: "text-blue-600"  },
-  "In Progress": { text: "text-blue-500"  },
-  "Pending":     { text: "text-slate-400" },
+  "Completed": { text: "text-blue-600" },
+  "In Progress": { text: "text-blue-500" },
+  "Pending": { text: "text-slate-400" },
 };
 
-// ─── ProjectDetailModal ───────────────────────────────────────────────────────
-
-const ProjectDetailModal = ({ project, onClose }) => {
-  const [tasks, setTasks] = useState(() =>
-    project.myTasks.map((t) => ({ ...t, _orig: t.status }))
-  );
-
-  const tasksDone = tasks.filter((t) => t.done).length;
-  const progress  = Math.round((tasksDone / project.tasksTotal) * 100);
-  const pc        = priorityCfg[project.priority] ?? priorityCfg.Medium;
-
-  const toggleTask = (i) => {
-    setTasks((prev) =>
-      prev.map((t, idx) => {
-        if (idx !== i) return t;
-        const nowDone = !t.done;
-        return { ...t, done: nowDone, status: nowDone ? "Completed" : t._orig };
-      })
-    );
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-
-        {/* Header */}
-        <div className="flex items-start justify-between p-6 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-              </svg>
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-slate-900 leading-tight">{project.name}</h2>
-              <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full mt-1 ${pc.bg} ${pc.text}`}>
-                • {project.priority} Priority
-              </span>
-            </div>
-          </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 transition-colors flex-shrink-0">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <div className="px-6 pb-2 space-y-5">
-
-          {/* Description + Project Window */}
-          <div className="grid grid-cols-5 gap-5">
-            <div className="col-span-3">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Description</p>
-              <p className="text-sm text-slate-600 leading-relaxed">{project.fullDescription}</p>
-            </div>
-            <div className="col-span-2">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Project Window</p>
-              <div className="space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5" />
-                  </svg>
-                  <div>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Start Date</p>
-                    <p className="text-xs font-semibold text-slate-700">{project.startDate}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5" />
-                  </svg>
-                  <div>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Due Date</p>
-                    <p className="text-xs font-semibold text-blue-600">{project.dueDate}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Overall Progress */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Overall Progress</p>
-              <span className="text-2xl font-bold text-blue-600">{progress}%</span>
-            </div>
-            <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-blue-500 rounded-full transition-all duration-700"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-
-          {/* My Tasks + Team Members */}
-          <div className="grid grid-cols-5 gap-5">
-            <div className="col-span-3">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">My Tasks in this Project</p>
-              <div className="space-y-1">
-                {tasks.map((task, i) => {
-                  const tc = taskStatusCfg[task.status] ?? taskStatusCfg["Pending"];
-                  return (
-                    <div
-                      key={i}
-                      onClick={() => toggleTask(i)}
-                      className="flex items-center gap-3 px-2 py-2 rounded-xl cursor-pointer hover:bg-slate-50 active:bg-slate-100 transition-colors group"
-                    >
-                      <div className={`w-4 h-4 rounded flex-shrink-0 border-2 flex items-center justify-center transition-all duration-200 ${task.done ? "bg-blue-600 border-blue-600" : "border-slate-300 group-hover:border-blue-400"}`}>
-                        {task.done && (
-                          <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className={`text-xs flex-1 leading-snug transition-colors ${task.done ? "text-slate-400 line-through" : "text-slate-700 font-medium group-hover:text-slate-900"}`}>
-                        {task.name}
-                      </span>
-                      <span className={`text-xs font-semibold flex-shrink-0 ${tc.text}`}>{task.status}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="col-span-2">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Team Members</p>
-              <div className="flex flex-wrap gap-x-3 gap-y-2">
-                {project.members.map((m, i) => (
-                  <div key={i} className="flex flex-col items-center gap-1">
-                    <div className={`w-9 h-9 rounded-full ${m.color} flex items-center justify-center text-white text-xs font-bold`}>
-                      {m.name[0]}
-                    </div>
-                    <span className="text-[10px] text-slate-500 font-medium text-center leading-tight">{m.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 mt-4">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors"
-          >
-            Close Detail View
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+// Modal replaced with dedicated dynamic detail page route /employee/projects/[id]
 
 // ─── ProjectCard ──────────────────────────────────────────────────────────────
 
 const ProjectCard = ({ project, onClick, onMarkComplete }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const sc           = statusCfg[project.status] ?? statusCfg.ACTIVE;
-  const progress     = Math.round((project.tasksDone / project.tasksTotal) * 100);
+  const sc = statusCfg[project.status] ?? statusCfg.ACTIVE;
+  const progress = Math.round((project.tasksDone / project.tasksTotal) * 100);
   const visibleMembers = project.members.slice(0, 3);
-  const overflow     = project.members.length - 3;
+  const overflow = project.members.length - 3;
 
   const menuAction = (e, fn) => { e.stopPropagation(); setMenuOpen(false); fn(); };
 
@@ -457,13 +306,13 @@ const ProjectCard = ({ project, onClick, onMarkComplete }) => {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function ProjectsPage() {
-  const [tab,             setTab]             = useState("ongoing");
-  const [filter,          setFilter]          = useState("Deadline");
-  const [filterOpen,      setFilterOpen]      = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [ongoingList,     setOngoingList]     = useState(ONGOING);
-  const [completedList,   setCompletedList]   = useState(COMPLETED_PROJECTS);
-  const [toast,           setToast]           = useState(null);
+  const router = useRouter();
+  const [tab, setTab] = useState("ongoing");
+  const [filter, setFilter] = useState("Deadline");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [ongoingList, setOngoingList] = useState(ONGOING);
+  const [completedList, setCompletedList] = useState(COMPLETED_PROJECTS);
+  const [toast, setToast] = useState(null);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -478,20 +327,20 @@ export default function ProjectsPage() {
     showToast(`"${project.name}" marked as complete`);
   };
 
-const source = tab === "ongoing" ? ongoingList : completedList;
+  const source = tab === "ongoing" ? ongoingList : completedList;
 
   const projects = useMemo(() => {
     const list = [...source];
     if (filter === "Deadline") return list.sort((a, b) => new Date(a.rawDue) - new Date(b.rawDue));
     if (filter === "Progress") return list.sort((a, b) => (b.tasksDone / b.tasksTotal) - (a.tasksDone / a.tasksTotal));
-    if (filter === "Name")     return list.sort((a, b) => a.name.localeCompare(b.name));
+    if (filter === "Name") return list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
   }, [source, filter]);
 
   return (
     <div className="space-y-6">
       {/* Page header */}
-      <h1 className="text-xl font-bold text-slate-900">My Projects</h1>
+      <h1 className="text-3xl font-bold text-slate-900">My Projects</h1>
 
       {/* Tabs + Filter */}
       <div className="flex items-center justify-between border-b border-slate-200">
@@ -500,11 +349,10 @@ const source = tab === "ongoing" ? ongoingList : completedList;
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`pb-3 text-sm font-semibold capitalize transition-colors ${
-                tab === t
-                  ? "border-b-2 border-blue-600 text-blue-600 -mb-px"
-                  : "text-slate-500 hover:text-slate-800"
-              }`}
+              className={`pb-3 text-sm font-semibold capitalize transition-colors ${tab === t
+                ? "border-b-2 border-blue-600 text-blue-600 -mb-px"
+                : "text-slate-500 hover:text-slate-800"
+                }`}
             >
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
@@ -528,9 +376,8 @@ const source = tab === "ongoing" ? ongoingList : completedList;
                 <button
                   key={opt}
                   onClick={() => { setFilter(opt); setFilterOpen(false); }}
-                  className={`w-full text-left px-4 py-2.5 text-sm font-medium transition-colors ${
-                    filter === opt ? "text-blue-600 bg-blue-50" : "text-slate-700 hover:bg-slate-50"
-                  }`}
+                  className={`w-full text-left px-4 py-2.5 text-sm font-medium transition-colors ${filter === opt ? "text-blue-600 bg-blue-50" : "text-slate-700 hover:bg-slate-50"
+                    }`}
                 >
                   {opt}
                 </button>
@@ -546,7 +393,7 @@ const source = tab === "ongoing" ? ongoingList : completedList;
           <ProjectCard
             key={p.id}
             project={p}
-            onClick={() => setSelectedProject(p)}
+            onClick={() => router.push(`/employee/projects/${p.id}`)}
             onMarkComplete={handleMarkComplete}
           />
         ))}
@@ -570,13 +417,6 @@ const source = tab === "ongoing" ? ongoingList : completedList;
           </div>
         )}
       </div>
-
-      {selectedProject && (
-        <ProjectDetailModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
 
       {/* Toast */}
       {toast && (
