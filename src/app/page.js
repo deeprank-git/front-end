@@ -23,7 +23,7 @@ const HomePage = () => {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-800 antialiased font-sans relative overflow-x-hidden">
-      
+
       {/* 1. Header/Navbar Layout */}
       <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-6">
@@ -41,7 +41,7 @@ const HomePage = () => {
               Sign in
             </Link>
             <Link href="/signup">
-              <button className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors">
+              <button className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors cursor-pointer">
                 Get Started Workspace
               </button>
             </Link>
@@ -62,13 +62,13 @@ const HomePage = () => {
         </p>
         <div className="mt-10 flex items-center justify-center gap-4">
           <Link href="/signup">
-            <button className="rounded-2xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/10 hover:bg-blue-700 hover:shadow-xl transition-all hover:-translate-y-0.5 duration-200">
+            <button className="rounded-2xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/10 hover:bg-blue-700 hover:shadow-xl transition-all hover:-translate-y-0.5 duration-200 cursor-pointer">
               Get Started
             </button>
           </Link>
-          <button 
+          <button
             onClick={() => setIsDemoModalOpen(true)}
-            className="rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-all hover:-translate-y-0.5 duration-200"
+            className="rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-all hover:-translate-y-0.5 duration-200 cursor-pointer"
           >
             Request Demo
           </button>
@@ -77,7 +77,7 @@ const HomePage = () => {
         {/* 3. Hero Product Mockup UI Container */}
         <div className="mt-16 rounded-[2.5rem] border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-200/80 max-w-5xl mx-auto group">
           <div className="rounded-[1.8rem] bg-slate-950 p-6 min-h-[480px] text-left shadow-inner flex flex-col justify-between relative overflow-hidden transition-all duration-300 border border-slate-800">
-            
+
             {/* Ambient Background Glow Layer */}
             <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-80 h-80 bg-blue-500/10 blur-[80px] rounded-full pointer-events-none group-hover:bg-blue-500/15 transition-all duration-500" />
             <div className="absolute bottom-12 right-12 w-60 h-60 bg-indigo-500/10 blur-[60px] rounded-full pointer-events-none" />
@@ -98,11 +98,11 @@ const HomePage = () => {
 
             {/* Mock Dashboard Core Grid Layout (Replacing Red Box Content Perfectly) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 flex-1 relative z-10">
-              
+
               {/* Left Column: Creative Interactive Abstract Matrix Graph */}
               <div className="lg:col-span-7 rounded-2xl bg-slate-900/40 border border-slate-800/80 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-sm">
                 <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:14px_24px]" />
-                
+
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-bold text-slate-200">Deployment Pipeline Node Analytics</h4>
@@ -124,7 +124,7 @@ const HomePage = () => {
                     {/* Animated Data Paths */}
                     <path d="M20,50 Q60,10 100,50 T180,50" fill="none" stroke="url(#grad-line)" strokeWidth="2" strokeDasharray="4 4" className="animate-[dash_20s_linear_infinite]" />
                     <path d="M20,50 Q60,90 100,50 T180,50" fill="none" stroke="url(#grad-line)" strokeWidth="1.5" opacity="0.6" />
-                    
+
                     {/* Interconnected Functional Nodes */}
                     <circle cx="20" cy="50" r="5" className="fill-blue-500 animate-pulse" />
                     <circle cx="60" cy="23" r="4" className="fill-indigo-400" />
@@ -135,7 +135,7 @@ const HomePage = () => {
                     {/* Ping Rings */}
                     <circle cx="100" cy="50" r="12" fill="none" stroke="#3b82f6" strokeWidth="1" className="animate-ping" opacity="0.3" />
                   </svg>
-                  
+
                   {/* Floating Micro-data Overlay Badges */}
                   <div className="absolute top-4 right-4 bg-slate-900/90 border border-slate-800 p-2 rounded-xl text-[10px] font-mono text-indigo-400 shadow-xl animate-bounce backdrop-blur-md">
                     ⚡ Latency: 14ms
@@ -154,7 +154,7 @@ const HomePage = () => {
 
               {/* Right Column: Live Feed Status Tracking Streams */}
               <div className="lg:col-span-5 flex flex-col gap-4">
-                
+
                 {/* Simulated Metrics Card */}
                 <div className="rounded-2xl bg-slate-900/40 border border-slate-800/80 p-4 flex items-center justify-between backdrop-blur-sm">
                   <div>
@@ -172,7 +172,7 @@ const HomePage = () => {
                 {/* Micro Activity Feed Blocks */}
                 <div className="rounded-2xl bg-slate-900/40 border border-slate-800/80 p-4 flex-1 flex flex-col justify-between backdrop-blur-sm">
                   <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold block mb-3">Live Task Activity Stream</span>
-                  
+
                   <div className="space-y-2.5 flex-1">
                     <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800/60 flex items-center justify-between text-xs transition-all hover:bg-slate-900/80">
                       <div className="flex items-center gap-2.5">
@@ -208,7 +208,7 @@ const HomePage = () => {
                     </div>
                   </div>
 
-                  <button 
+                  <button
                     onClick={() => setIsDemoModalOpen(true)}
                     className="mt-4 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-center text-xs font-semibold text-slate-300 transition-colors"
                   >
@@ -225,76 +225,76 @@ const HomePage = () => {
 
       {/* 4. Features Section */}
       <section id="features" className="mx-auto max-w-7xl px-6 py-24 border-t border-slate-200">
-  <div className="text-center max-w-3xl mx-auto mb-16">
-    <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-      Engineered for Executive Excellence
-    </h2>
-    <p className="mt-4 text-slate-600">
-      Precision configurations tailored explicitly for agile managers and fast-paced operational frameworks.
-    </p>
-  </div>
-
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-    {/* Card 1: Advanced Analytics */}
-    <div 
-      id="analytics" 
-      className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col justify-between hover:border-blue-200 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 hover:shadow-md transition-all duration-300"
-    >
-      <div>
-        {/* Mock Chart Graphic with interactive hover response */}
-        <div className="mb-6 flex gap-1 items-end h-16 w-32 bg-slate-50 group-hover:bg-white/80 rounded-xl p-3 border border-slate-100 group-hover:border-blue-100 transition-colors duration-300">
-          <div className="w-full bg-blue-500/80 group-hover:bg-blue-500 h-1/3 rounded-sm transition-colors" />
-          <div className="w-full bg-blue-600/80 group-hover:bg-blue-600 h-2/3 rounded-sm transition-colors" />
-          <div className="w-full bg-indigo-600/80 group-hover:bg-indigo-600 h-full rounded-sm transition-colors" />
-          <div className="w-full bg-blue-400/80 group-hover:bg-blue-400 h-1/2 rounded-sm transition-colors" />
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            Engineered for Executive Excellence
+          </h2>
+          <p className="mt-4 text-slate-600">
+            Precision configurations tailored explicitly for agile managers and fast-paced operational frameworks.
+          </p>
         </div>
-        <h3 className="text-xl font-bold text-slate-950">Advanced Analytics</h3>
-        <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-          Gain instant line-of-sight tracking across organizational dependencies. Map key variables, track target margins, and generate real-time metrics dashboards.
-        </p>
-      </div>
-      <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-blue-100/50 text-xs font-semibold text-blue-600 cursor-pointer group-hover:text-blue-700 transition-colors flex items-center gap-1">
-        Trace Data Paths <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-      </div>
-    </div>
 
-    {/* Card 2: Global Team Sync */}
-    <div 
-      className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col justify-between hover:border-blue-200 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 hover:shadow-md transition-all duration-300"
-    >
-      <div>
-        {/* Mock Wireframe Layout with interactive hover response */}
-        <div className="mb-6 flex flex-col gap-2 justify-center h-16 w-full max-w-[150px] bg-slate-50 group-hover:bg-white/80 rounded-xl p-3 border border-slate-100 group-hover:border-blue-100 transition-colors duration-300">
-          <div className="h-3 w-full bg-slate-200 group-hover:bg-slate-300/70 rounded-full transition-colors" />
-          <div className="h-3 w-5/6 bg-slate-300/70 group-hover:bg-blue-400/40 rounded-full transition-colors" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Card 1: Advanced Analytics */}
+          <div
+            id="analytics"
+            className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col justify-between hover:border-blue-200 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 hover:shadow-md transition-all duration-300"
+          >
+            <div>
+              {/* Mock Chart Graphic with interactive hover response */}
+              <div className="mb-6 flex gap-1 items-end h-16 w-32 bg-slate-50 group-hover:bg-white/80 rounded-xl p-3 border border-slate-100 group-hover:border-blue-100 transition-colors duration-300">
+                <div className="w-full bg-blue-500/80 group-hover:bg-blue-500 h-1/3 rounded-sm transition-colors" />
+                <div className="w-full bg-blue-600/80 group-hover:bg-blue-600 h-2/3 rounded-sm transition-colors" />
+                <div className="w-full bg-indigo-600/80 group-hover:bg-indigo-600 h-full rounded-sm transition-colors" />
+                <div className="w-full bg-blue-400/80 group-hover:bg-blue-400 h-1/2 rounded-sm transition-colors" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-950">Advanced Analytics</h3>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Gain instant line-of-sight tracking across organizational dependencies. Map key variables, track target margins, and generate real-time metrics dashboards.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-blue-100/50 text-xs font-semibold text-blue-600 cursor-pointer group-hover:text-blue-700 transition-colors flex items-center gap-1">
+              Trace Data Paths <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+
+          {/* Card 2: Global Team Sync */}
+          <div
+            className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col justify-between hover:border-blue-200 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 hover:shadow-md transition-all duration-300"
+          >
+            <div>
+              {/* Mock Wireframe Layout with interactive hover response */}
+              <div className="mb-6 flex flex-col gap-2 justify-center h-16 w-full max-w-[150px] bg-slate-50 group-hover:bg-white/80 rounded-xl p-3 border border-slate-100 group-hover:border-blue-100 transition-colors duration-300">
+                <div className="h-3 w-full bg-slate-200 group-hover:bg-slate-300/70 rounded-full transition-colors" />
+                <div className="h-3 w-5/6 bg-slate-300/70 group-hover:bg-blue-400/40 rounded-full transition-colors" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-950">Global Team Sync</h3>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Seamlessly delegate tasks to multi-tiered user configurations. Track active personnel timelines, handle shift dependencies, and build custom internal profiles.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-blue-100/50 text-xs font-semibold text-blue-600 cursor-pointer group-hover:text-blue-700 transition-colors flex items-center gap-1">
+              Explore Directories <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
         </div>
-        <h3 className="text-xl font-bold text-slate-950">Global Team Sync</h3>
-        <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-          Seamlessly delegate tasks to multi-tiered user configurations. Track active personnel timelines, handle shift dependencies, and build custom internal profiles.
-        </p>
-      </div>
-      <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-blue-100/50 text-xs font-semibold text-blue-600 cursor-pointer group-hover:text-blue-700 transition-colors flex items-center gap-1">
-        Explore Directories <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-      </div>
-    </div>
-  </div>
 
-  {/* Secondary Row Features */}
-  <div id="projects" className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-6">
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
-      <h4 className="font-bold text-slate-950">Data Security</h4>
-      <p className="mt-2 text-xs text-slate-600 leading-relaxed">Enterprise-grade cryptographic vaults protect client matrices and authorization fields.</p>
-    </div>
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
-      <h4 className="font-bold text-slate-950">Strategic Deployment</h4>
-      <p className="mt-2 text-xs text-slate-600 leading-relaxed">One-click distribution to active team nodes with instant state synchronization updates.</p>
-    </div>
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
-      <h4 className="font-bold text-slate-950">Automated Reminders</h4>
-      <p className="mt-2 text-xs text-slate-600 leading-relaxed">System-generated triggers alert stakeholders before active deadline intervals close down.</p>
-    </div>
-  </div>
-</section>
+        {/* Secondary Row Features */}
+        <div id="projects" className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
+            <h4 className="font-bold text-slate-950">Data Security</h4>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed">Enterprise-grade cryptographic vaults protect client matrices and authorization fields.</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
+            <h4 className="font-bold text-slate-950">Strategic Deployment</h4>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed">One-click distribution to active team nodes with instant state synchronization updates.</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-sm hover:border-slate-300 transition-all duration-200">
+            <h4 className="font-bold text-slate-950">Automated Reminders</h4>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed">System-generated triggers alert stakeholders before active deadline intervals close down.</p>
+          </div>
+        </div>
+      </section>
 
       {/* 5. Pricing Matrix Section */}
       <section id="pricing" className="bg-slate-100 py-24 border-t border-b border-slate-200">
@@ -364,7 +364,7 @@ const HomePage = () => {
                   <li className="flex items-center gap-2">✓ Unlimited Node Distributions</li>
                 </ul>
               </div>
-              <button 
+              <button
                 onClick={() => setIsDemoModalOpen(true)}
                 className="mt-8 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
               >
@@ -388,7 +388,7 @@ const HomePage = () => {
                 Create Account
               </button>
             </Link>
-            <button 
+            <button
               onClick={() => setIsDemoModalOpen(true)}
               className="rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
@@ -440,16 +440,16 @@ const HomePage = () => {
       {/* 8. Interactive Premium Glassmorphism Modal Component */}
       {isDemoModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-[fadeIn_0.2s_ease-out]">
-          
+
           {/* Dark Blurred Backdrop Mask */}
-          <div 
+          <div
             onClick={() => setIsDemoModalOpen(false)}
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" 
+            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
           />
 
           {/* Glassmorphism Form Container Card */}
           <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/30 bg-white/70 p-8 shadow-2xl backdrop-blur-xl animate-[scaleUp_0.3s_cubic-bezier(0.16,1,0.3,1)] text-slate-900">
-            
+
             {/* Subtle Gradient Spot Accent */}
             <div className="absolute -top-12 -right-12 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
 
@@ -459,7 +459,7 @@ const HomePage = () => {
                 <h3 className="text-xl font-bold tracking-tight text-slate-950">Request an Executive Demo</h3>
                 <p className="text-xs text-slate-600 mt-0.5">Experience optimized workflow automation.</p>
               </div>
-              <button 
+              <button
                 onClick={() => setIsDemoModalOpen(false)}
                 className="rounded-full p-1.5 text-slate-500 hover:bg-slate-900/10 hover:text-slate-900 transition-colors"
                 aria-label="Close modal"
@@ -474,7 +474,7 @@ const HomePage = () => {
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Your Full Name</label>
-                <input 
+                <input
                   type="text"
                   name="name"
                   required
@@ -487,7 +487,7 @@ const HomePage = () => {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Company Email</label>
-                <input 
+                <input
                   type="email"
                   name="email"
                   required
@@ -500,7 +500,7 @@ const HomePage = () => {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Contact Number</label>
-                <input 
+                <input
                   type="tel"
                   name="contact"
                   required
@@ -511,7 +511,7 @@ const HomePage = () => {
                 />
               </div>
 
-              <button 
+              <button
                 type="submit"
                 className="mt-2 w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/10 hover:bg-blue-700 transition-colors"
               >
