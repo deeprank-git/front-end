@@ -25,7 +25,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Light custom scrollbar */
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -39,3 +40,104 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #cbd5e1;
 }
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fade-in-right {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ─── Animation utility classes ─────────────────────────────────────────────── */
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease both;
+}
+
+.animate-fade-in-right {
+  animation: fade-in-right 0.25s ease both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.25s ease both;
+}
+
+/* Stagger helpers — apply to children via parent class */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms;  }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms;}
+.stagger-children > *:nth-child(4) { animation-delay: 180ms;}
+.stagger-children > *:nth-child(5) { animation-delay: 240ms;}
+.stagger-children > *:nth-child(6) { animation-delay: 300ms;}
+
+/* Progress shimmer */
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    theme(colors.blue.500) 0%,
+    theme(colors.indigo.400) 50%,
+    theme(colors.blue.500) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Ambient mesh background ─────────────────────────────────────────────────── */
+
+.bg-mesh {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(ellipse at 8% 0%,    rgba(219, 234, 254, 0.65) 0%, transparent 42%),
+    radial-gradient(ellipse at 92% 100%, rgba(238, 242, 255, 0.55) 0%, transparent 42%);
+}
+
+/* ─── Gradient text utility ───────────────────────────────────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(135deg, #1e40af, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card accent top border ──────────────────────────────────────────────────── */
+
+.card-accent {
+  position: relative;
+  overflow: hidden;
+}
+.card-accent::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 999px 999px 0 0;
+}
+.card-accent-blue::before  { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+.card-accent-green::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.card-accent-yellow::before{ background: linear-gradient(90deg, #f59e0b, #fb923c); }
+.card-accent-purple::before{ background: linear-gradient(90deg, #8b5cf6, #6366f1); }

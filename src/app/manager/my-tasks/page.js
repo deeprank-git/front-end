@@ -263,16 +263,16 @@ const AssignedToMe = () => {
             <tr
               key={task.id}
               onClick={() => router.push(`/manager/my-tasks/${task.id}`)}
-              className="hover:bg-slate-50 transition-colors cursor-pointer"
+              className="hover:bg-blue-50/30 transition-all duration-150 cursor-pointer group"
             >
               <td className="px-5 py-4">
                 <div className="flex items-center gap-3">
                   {task.locked ? (
                     <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                   ) : (
-                    <div className="w-4 h-4 rounded-full border-2 border-slate-300 flex-shrink-0" />
+                    <div className="w-4 h-4 rounded-full border-2 border-slate-300 flex-shrink-0 group-hover:border-blue-400 transition-colors" />
                   )}
-                  <span className="font-semibold text-slate-800">{task.name}</span>
+                  <span className="font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">{task.name}</span>
                 </div>
               </td>
               <td className="px-4 py-4"><StatusBadge status={task.status} /></td>
@@ -317,7 +317,7 @@ const AssignedByMe = () => {
     <div>
       {modalOpen && <AssignNewTaskModal onClose={() => setModalOpen(false)} onAssign={handleAssign} />}
       <div className="flex items-center justify-end mb-4">
-        <button onClick={() => setModalOpen(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+        <button onClick={() => setModalOpen(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-blue-500/15 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-200">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
           Assign New Task
         </button>
@@ -325,7 +325,7 @@ const AssignedByMe = () => {
       <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
         <table className="w-full text-sm min-w-[700px]">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50">
+            <tr className="border-b border-slate-100 bg-gradient-to-r from-slate-50/80 to-white">
               <th className="text-left px-5 py-3.5 text-xs font-bold text-slate-400 tracking-wider uppercase">Task Title</th>
               <th className="text-left px-4 py-3.5 text-xs font-bold text-slate-400 tracking-wider uppercase">Assigned To</th>
               <th className="text-left px-4 py-3.5 text-xs font-bold text-slate-400 tracking-wider uppercase">Priority</th>
@@ -341,12 +341,12 @@ const AssignedByMe = () => {
                 <tr
                   key={task.id}
                   onClick={() => router.push(`/manager/my-tasks/${task.id}`)}
-                  className="hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="hover:bg-blue-50/30 transition-all duration-150 cursor-pointer group"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <div className={`w-2 h-2 rounded-full flex-shrink-0 ${p.dot}`} />
-                      <span className="font-semibold text-slate-800">{task.name}</span>
+                      <span className="font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">{task.name}</span>
                     </div>
                   </td>
                   <td className="px-4 py-4">
@@ -381,7 +381,7 @@ export const TasksContent = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-bold text-slate-900">My Tasks</h2>
+        <h2 className="text-xl font-bold text-gradient">My Tasks</h2>
         <p className="text-sm text-slate-500 mt-0.5">Manage and monitor your tasks across all projects.</p>
       </div>
       <div className="flex items-center gap-1 border-b border-slate-200 overflow-x-auto">

@@ -20,7 +20,7 @@ export default function ChatMessage({ message, isOwn }) {
   const { senderName, text, timestamp, attachment } = message;
 
   return (
-    <div className={`flex gap-2.5 items-end ${isOwn ? "flex-row-reverse" : "flex-row"}`}>
+    <div className={`flex gap-2.5 items-end animate-fade-in-up ${isOwn ? "flex-row-reverse" : "flex-row"}`}>
       {/* Avatar */}
       <div
         className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-[11px] font-bold text-white shadow-sm ${avatarColor(senderName)}`}

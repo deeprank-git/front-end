@@ -29,7 +29,7 @@ const employeeBottomItems = [
 export default function EmployeeShell({ children }) {
   return (
     <NotificationProvider>
-      <div className="h-screen bg-slate-50 flex flex-col overflow-hidden">
+      <div className="h-screen bg-mesh flex flex-col overflow-hidden">
         <Navbar userInitial="A" userName="Adrian Cole" />
         <div className="flex flex-1 overflow-hidden">
           <Sidebar

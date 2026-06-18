@@ -77,7 +77,7 @@ export default function TaskChatRoom({ taskId, task, role }) {
   return (
     <div className="flex flex-col h-full bg-white overflow-hidden">
       {/* Header */}
-      <div className="flex-shrink-0 px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-blue-50/80 to-indigo-50/40 flex items-center justify-between">
+      <div className="flex-shrink-0 px-5 py-4 border-b border-blue-100/50 bg-gradient-to-r from-blue-50/90 to-indigo-50/60 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <div>
@@ -112,8 +112,8 @@ export default function TaskChatRoom({ taskId, task, role }) {
       {/* Messages area */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-0 bg-slate-50/30">
         {messages.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center py-12">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center mb-3">
+          <div className="h-full flex flex-col items-center justify-center text-center py-12 animate-fade-in-up">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-200">
               <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.92 1.786c-.082.095-.08.24-.015.322a.236.236 0 00.325.031c.826-.58 1.722-.847 2.502-.56.452.166.892.278 1.348.278z" />
               </svg>

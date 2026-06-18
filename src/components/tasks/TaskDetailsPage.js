@@ -51,10 +51,10 @@ export default function TaskDetailsPage({ role }) {
   }
 
   return (
-    <div className="flex flex-col" style={{ height: "100%" }}>
+    <div className="flex flex-col animate-fade-in-up" style={{ height: "100%" }}>
 
       {/* ── Back bar ── */}
-      <div className="shrink-0 flex items-center gap-3 px-5 py-3.5 border-b border-slate-200 bg-white">
+      <div className="shrink-0 flex items-center gap-3 px-5 py-3.5 border-b border-slate-100/80 bg-linear-to-r from-white via-blue-50/20 to-white shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
         <button
           onClick={() => router.push(backRoute[role])}
           className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors group"
@@ -76,8 +76,8 @@ export default function TaskDetailsPage({ role }) {
 
       {/* ── Two-column workspace ── */}
       <div
-        className="flex-1 min-h-0 divide-slate-200 flex"
-        // style={{ gridTemplateColumns: "420px 1fr" }}
+        className="flex-1 min-h-0 divide-x divide-slate-200 flex "
+        style={{ gridTemplateColumns: "420px 1fr" }}
       >
         {/* Left — Task Details */}
         <div className="overflow-y-auto bg-slate-50/50 w-[50%]">
