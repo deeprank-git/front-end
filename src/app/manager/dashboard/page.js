@@ -247,7 +247,7 @@ export default function ManagerDashboardPage() {
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold px-5 py-3 rounded-xl shadow-md shadow-blue-500/15 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/25 cursor-pointer"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20h10a4 4 0 00-4-4H5a4 4 0 00-4 4z" /></svg>
-              Add Employee
+              Invite People
             </button>
             <button
               onClick={() => setIsProjectOpen(true)}

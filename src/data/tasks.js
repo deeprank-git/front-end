@@ -1,5 +1,128 @@
 // Centralized task data — replace with API calls when backend is ready.
 
+// Employee's projects are derived from tasks assigned to them.
+// Projects NOT in this list are hidden from the employee's "All Tasks" tab.
+export const employeeAssignedProjects = ["VisionOS Auth", "Spatial Core", "Design System", "Backend Ops"];
+
+export const allTasks = [
+  // ── VisionOS Auth ──────────────────────────────────────────────────────────
+  {
+    id: "all-1", type: "all", name: "Implement OAuth2 PKCE Flow",
+    project: "VisionOS Auth", assignedTo: "Alex Rivera", assignedBy: "Sarah Connor",
+    status: "IN PROGRESS", priority: "HIGH",
+    dueDate: "Nov 05", startDate: "Oct 25, 2024", fullDueDate: "Nov 05, 2024",
+    progress: 60, locked: false,
+    description: "Replace the implicit OAuth2 grant with the PKCE flow across all client surfaces to eliminate token interception risks.",
+    tags: ["auth", "oauth", "security"], lastActivity: "3h ago", lastUpdate: "3h ago",
+  },
+  {
+    id: "all-2", type: "all", name: "Two-Factor Authentication Integration",
+    project: "VisionOS Auth", assignedTo: "Sarah Chen", assignedBy: "Sarah Connor",
+    status: "ASSIGNED", priority: "MEDIUM",
+    dueDate: "Nov 10", startDate: "Nov 01, 2024", fullDueDate: "Nov 10, 2024",
+    progress: 0, locked: false,
+    description: "Integrate TOTP-based 2FA into the login flow. Provide backup code generation and recovery options.",
+    tags: ["auth", "2fa", "security"], lastActivity: "1d ago", lastUpdate: "1d ago",
+  },
+  // ── Spatial Core ──────────────────────────────────────────────────────────
+  {
+    id: "all-3", type: "all", name: "LiDAR Point Cloud Renderer",
+    project: "Spatial Core", assignedTo: "Jordan Smith", assignedBy: "Marcus Wright",
+    status: "IN PROGRESS", priority: "HIGH",
+    dueDate: "Oct 30", startDate: "Oct 20, 2024", fullDueDate: "Oct 30, 2024",
+    progress: 40, locked: false,
+    description: "Build a GPU-accelerated point cloud renderer that handles 1M+ points at 60fps on the target AR hardware.",
+    tags: ["spatial", "lidar", "gpu"], lastActivity: "5h ago", lastUpdate: "5h ago",
+  },
+  {
+    id: "all-4", type: "all", name: "Depth Sensor Calibration Tool",
+    project: "Spatial Core", assignedTo: "Lisa Miller", assignedBy: "Sarah Connor",
+    status: "ASSIGNED", priority: "MEDIUM",
+    dueDate: "Nov 12", startDate: "Nov 02, 2024", fullDueDate: "Nov 12, 2024",
+    progress: 0, locked: false,
+    description: "Build a factory calibration utility for the depth sensor array. Output should produce per-device calibration coefficients.",
+    tags: ["spatial", "hardware", "calibration"], lastActivity: "2d ago", lastUpdate: "2d ago",
+  },
+  // ── Design System ─────────────────────────────────────────────────────────
+  {
+    id: "all-5", type: "all", name: "Dark Mode Token Overhaul",
+    project: "Design System", assignedTo: "Kyle B.", assignedBy: "Adrian Cole",
+    status: "COMPLETED", priority: "LOW",
+    dueDate: "Oct 22", startDate: "Oct 14, 2024", fullDueDate: "Oct 22, 2024",
+    progress: 100, locked: true,
+    description: "Refresh all semantic color tokens to ensure contrast ratios meet WCAG AA in dark mode across every component.",
+    tags: ["design", "tokens", "dark-mode"], lastActivity: "4d ago", lastUpdate: "4d ago",
+  },
+  {
+    id: "all-6", type: "all", name: "Accessibility Audit Report",
+    project: "Design System", assignedTo: "Marcus Wright", assignedBy: "Kyle B.",
+    status: "PENDING REVIEW", priority: "MEDIUM",
+    dueDate: "Oct 28", startDate: "Oct 18, 2024", fullDueDate: "Oct 28, 2024",
+    progress: 100, locked: true,
+    description: "Audit the full component library against WCAG 2.1 Level AA. Produce a remediation report with severity ratings.",
+    tags: ["a11y", "audit", "design"], lastActivity: "6h ago", lastUpdate: "6h ago",
+  },
+  // ── Backend Ops ───────────────────────────────────────────────────────────
+  {
+    id: "all-7", type: "all", name: "Redis Cache Layer Setup",
+    project: "Backend Ops", assignedTo: "Jordan Smith", assignedBy: "Adrian Cole",
+    status: "IN PROGRESS", priority: "HIGH",
+    dueDate: "Nov 01", startDate: "Oct 22, 2024", fullDueDate: "Nov 01, 2024",
+    progress: 70, locked: false,
+    description: "Deploy Redis cluster for session caching and API response memoization. Target: p99 read latency under 5ms.",
+    tags: ["backend", "redis", "performance"], lastActivity: "1h ago", lastUpdate: "1h ago",
+  },
+  {
+    id: "all-8", type: "all", name: "Database Index Optimization",
+    project: "Backend Ops", assignedTo: "Sarah Chen", assignedBy: "Adrian Cole",
+    status: "ASSIGNED", priority: "MEDIUM",
+    dueDate: "Nov 15", startDate: "Nov 05, 2024", fullDueDate: "Nov 15, 2024",
+    progress: 0, locked: false,
+    description: "Analyze slow query logs and add composite indexes to reduce query times on the five most expensive report endpoints.",
+    tags: ["backend", "database", "performance"], lastActivity: "3d ago", lastUpdate: "3d ago",
+  },
+  // ── Mobile App (NOT in employee's projects) ───────────────────────────────
+  {
+    id: "all-9", type: "all", name: "Push Notification Service",
+    project: "Mobile App", assignedTo: "Alex Rivera", assignedBy: "Sarah Connor",
+    status: "IN PROGRESS", priority: "HIGH",
+    dueDate: "Nov 08", startDate: "Oct 28, 2024", fullDueDate: "Nov 08, 2024",
+    progress: 35, locked: false,
+    description: "Implement APNs + FCM push notification delivery with delivery receipts and per-user notification preferences.",
+    tags: ["mobile", "notifications", "infra"], lastActivity: "2h ago", lastUpdate: "2h ago",
+  },
+  {
+    id: "all-10", type: "all", name: "Offline Mode Data Sync",
+    project: "Mobile App", assignedTo: "Lisa Miller", assignedBy: "Marcus Wright",
+    status: "ASSIGNED", priority: "MEDIUM",
+    dueDate: "Nov 20", startDate: "Nov 10, 2024", fullDueDate: "Nov 20, 2024",
+    progress: 0, locked: false,
+    description: "Build a conflict-free sync engine that merges local offline changes with the server state on reconnection.",
+    tags: ["mobile", "sync", "offline"], lastActivity: "1d ago", lastUpdate: "1d ago",
+  },
+  // ── ML Pipeline (NOT in employee's projects) ──────────────────────────────
+  {
+    id: "all-11", type: "all", name: "Training Data Ingestion Pipeline",
+    project: "ML Pipeline", assignedTo: "Jordan Smith", assignedBy: "Sarah Connor",
+    status: "ASSIGNED", priority: "HIGH",
+    dueDate: "Dec 01", startDate: "Nov 15, 2024", fullDueDate: "Dec 01, 2024",
+    progress: 0, locked: false,
+    description: "Design and build an automated pipeline to ingest raw sensor datasets, validate schema, and stage them in the feature store.",
+    tags: ["ml", "data", "pipeline"], lastActivity: "5d ago", lastUpdate: "5d ago",
+  },
+  {
+    id: "all-12", type: "all", name: "Model Serving Infrastructure",
+    project: "ML Pipeline", assignedTo: "Marcus Wright", assignedBy: "Adrian Cole",
+    status: "IN PROGRESS", priority: "HIGH",
+    dueDate: "Nov 25", startDate: "Nov 05, 2024", fullDueDate: "Nov 25, 2024",
+    progress: 20, locked: false,
+    description: "Deploy Triton Inference Server on Kubernetes with auto-scaling. Target: serve 10k inference requests/sec at P95 < 50ms.",
+    tags: ["ml", "serving", "kubernetes"], lastActivity: "8h ago", lastUpdate: "8h ago",
+  },
+];
+
+export const allProjects = [...new Set(allTasks.map((t) => t.project))];
+
 export const assignedToMeTasks = [
   {
     id: "atm-1",

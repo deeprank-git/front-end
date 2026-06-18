@@ -121,7 +121,7 @@ const EmployeesPage = () => {
             onClick={() => setIsAddEmployeeOpen(true)}
             className="px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition shadow-sm flex items-center gap-1.5"
           >
-            <span className="text-base font-medium">+</span> Add Employee
+             Invite People
           </button>
         </div>
       </div>

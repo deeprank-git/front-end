@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useNotifications } from "../../../components/NotificationContext";
 import { assignedToMeTasks, assignedByMeTasks } from "../../../data/tasks";
 import { registerTask } from "../../../lib/taskService";
+import AllTasksTab from "../../../components/tasks/AllTasksTab";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -391,9 +392,13 @@ export const TasksContent = () => {
         <button onClick={() => setTab("assigned-by-me")} className={`whitespace-nowrap px-4 py-2.5 text-sm font-semibold transition-colors border-b-2 -mb-px ${tab === "assigned-by-me" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500 hover:text-slate-700"}`}>
           Assigned by Me
         </button>
+        <button onClick={() => setTab("all-tasks")} className={`whitespace-nowrap px-4 py-2.5 text-sm font-semibold transition-colors border-b-2 -mb-px ${tab === "all-tasks" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500 hover:text-slate-700"}`}>
+          All Tasks
+        </button>
       </div>
       {tab === "assigned-to-me" && <AssignedToMe />}
       {tab === "assigned-by-me" && <AssignedByMe />}
+      {tab === "all-tasks" && <AllTasksTab role="employee" />}
     </div>
   );
 };
