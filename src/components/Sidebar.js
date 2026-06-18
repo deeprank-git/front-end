@@ -1,5 +1,7 @@
 "use client";
 
+
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -7,18 +9,35 @@ import { usePathname } from "next/navigation";
 
 const managerPrimary = [
   {
-    name: "Home", href: "/manager/dashboard",
-    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>,
+    name: "Dashboard",
+    href: "/manager/dashboard",
+    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+    </svg>,
   },
   {
-    name: "Employees", href: "/manager/employees",
-    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+    name: "Tasks",
+    href: "/manager/my-tasks",
+    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+    </svg>,
   },
   {
-    name: "Projects", href: "/manager/projects",
-    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>,
+    name: "Employees",
+    href: "/manager/employees",
+    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>,
+  },
+  {
+    name: "Projects",
+    href: "/manager/projects",
+    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+    </svg>,
   },
 ];
+
 
 const managerBottom = [
   {
@@ -37,17 +56,16 @@ const managerBrand = { name: "DeepRank", sub: "Manager Suite" };
 
 const Sidebar = ({ items, bottomItems, userInfo, brand }) => {
   const pathname = usePathname();
-  const navItems = items       ?? managerPrimary;
+  const navItems = items ?? managerPrimary;
   const btmItems = bottomItems ?? managerBottom;
-  const brandCfg = brand       ?? managerBrand;
+  const brandCfg = brand ?? managerBrand;
 
   const renderItem = (item) => {
     const isActive = pathname === item.href;
-    const cls = `relative flex items-center gap-3.5 pl-7 pr-4 py-3.5 text-sm font-semibold transition-all group ${
-      isActive
-        ? "bg-blue-50/50 text-blue-600"
-        : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/40"
-    }`;
+    const cls = `relative flex items-center gap-3.5 pl-7 pr-4 py-3.5 text-sm font-semibold transition-all group ${isActive
+      ? "bg-blue-50/50 text-blue-600"
+      : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/40"
+      }`;
     return (
       <Link key={item.href} href={item.href} className={cls}>
         <span className={isActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600 transition-colors"}>
@@ -62,51 +80,51 @@ const Sidebar = ({ items, bottomItems, userInfo, brand }) => {
   return (
     <aside className="h-full w-64 flex-shrink-0 bg-slate-50 border-r border-slate-100 flex flex-col justify-between select-none overflow-hidden">
 
-        <div className="pt-8">
-          {/* Brand */}
-          <div className="flex items-center gap-3 px-7 mb-10">
-            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black shadow-sm shadow-blue-500/20 flex-shrink-0">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-slate-900 text-base font-bold tracking-tight">{brandCfg.name}</div>
-              {brandCfg.sub && (
-                <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider -mt-0.5">{brandCfg.sub}</div>
-              )}
-            </div>
+      <div className="pt-8">
+        {/* Brand */}
+        <div className="flex items-center gap-3 px-7 mb-10">
+          <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black shadow-sm shadow-blue-500/20 flex-shrink-0">
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
           </div>
-
-          {/* Primary Nav */}
-          <nav className="space-y-1">
-            {navItems.map(renderItem)}
-          </nav>
+          <div>
+            <div className="text-slate-900 text-base font-bold tracking-tight">{brandCfg.name}</div>
+            {brandCfg.sub && (
+              <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider -mt-0.5">{brandCfg.sub}</div>
+            )}
+          </div>
         </div>
 
-        {/* Bottom */}
-        <div className="pb-8">
-          {btmItems.length > 0 && (
-            <div className="space-y-1 mb-4">
-              {btmItems.map(renderItem)}
-            </div>
-          )}
-          {userInfo && (
-            <div className="px-7 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                  {userInfo.initial}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-800 truncate">{userInfo.name}</p>
-                  <p className="text-xs text-slate-400">{userInfo.role}</p>
-                </div>
+        {/* Primary Nav */}
+        <nav className="space-y-1">
+          {navItems.map(renderItem)}
+        </nav>
+      </div>
+
+      {/* Bottom */}
+      <div className="pb-8">
+        {btmItems.length > 0 && (
+          <div className="space-y-1 mb-4">
+            {btmItems.map(renderItem)}
+          </div>
+        )}
+        {userInfo && (
+          <div className="px-7 pt-4 border-t border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                {userInfo.initial}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-slate-800 truncate">{userInfo.name}</p>
+                <p className="text-xs text-slate-400">{userInfo.role}</p>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
+      </div>
 
-      </aside>
+    </aside>
   );
 };
 

@@ -10,9 +10,9 @@ const VW = 580, VH = 160;
 const PAD = { t: 12, b: 8, l: 10, r: 10 };
 
 function TaskCompletionChart() {
-  const [pts, setPts]       = useState([]);
-  const [drawn, setDrawn]   = useState(false);
-  const [hov, setHov]       = useState(null);
+  const [pts, setPts] = useState([]);
+  const [drawn, setDrawn] = useState(false);
+  const [hov, setHov] = useState(null);
 
   useEffect(() => {
     let v = 35 + Math.random() * 20;
@@ -27,12 +27,12 @@ function TaskCompletionChart() {
 
   if (!pts.length) return null;
 
-  const vals   = pts.map((p) => p.val);
-  const minV   = Math.min(...vals);
-  const maxV   = Math.max(...vals);
-  const range  = maxV - minV || 1;
-  const avg    = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
-  const trend  = vals[vals.length - 1] >= vals[0];
+  const vals = pts.map((p) => p.val);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const range = maxV - minV || 1;
+  const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  const trend = vals[vals.length - 1] >= vals[0];
   const netChg = Math.abs(vals[vals.length - 1] - vals[0]);
   const maxIdx = vals.indexOf(maxV);
 
@@ -42,7 +42,7 @@ function TaskCompletionChart() {
   const linePath = pts.reduce((acc, p, i) => {
     if (i === 0) return `M ${cx(0)} ${cy(p.val)}`;
     const ox = cx(i - 1), oy = cy(pts[i - 1].val);
-    const nx = cx(i),     ny = cy(p.val);
+    const nx = cx(i), ny = cy(p.val);
     const cpx = (ox + nx) / 2;
     return `${acc} C ${cpx} ${oy} ${cpx} ${ny} ${nx} ${ny}`;
   }, "");
@@ -54,7 +54,7 @@ function TaskCompletionChart() {
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = ((e.clientX - rect.left) / rect.width) * VW;
-    const raw  = ((relX - PAD.l) / (VW - PAD.l - PAD.r)) * (pts.length - 1);
+    const raw = ((relX - PAD.l) / (VW - PAD.l - PAD.r)) * (pts.length - 1);
     setHov(Math.max(0, Math.min(pts.length - 1, Math.round(raw))));
   };
 
@@ -75,12 +75,14 @@ function TaskCompletionChart() {
       {/* Summary pills */}
       <div className="grid grid-cols-3 gap-2 flex-shrink-0">
         {[
-          { val: avg,  label: "Daily Avg",  bg: "bg-blue-50 border-blue-100",     text: "text-blue-600",    sub: "text-blue-400"    },
-          { val: maxV, label: "Peak Day",   bg: "bg-emerald-50 border-emerald-100", text: "text-emerald-600", sub: "text-emerald-400" },
-          { val: `${trend ? "↑" : "↓"} ${netChg}`, label: "Net Change",
-            bg:   trend ? "bg-emerald-50 border-emerald-100" : "bg-red-50 border-red-100",
+          { val: avg, label: "Daily Avg", bg: "bg-blue-50 border-blue-100", text: "text-blue-600", sub: "text-blue-400" },
+          { val: maxV, label: "Peak Day", bg: "bg-emerald-50 border-emerald-100", text: "text-emerald-600", sub: "text-emerald-400" },
+          {
+            val: `${trend ? "↑" : "↓"} ${netChg}`, label: "Net Change",
+            bg: trend ? "bg-emerald-50 border-emerald-100" : "bg-red-50 border-red-100",
             text: trend ? "text-emerald-600" : "text-red-500",
-            sub:  trend ? "text-emerald-400" : "text-red-400" },
+            sub: trend ? "text-emerald-400" : "text-red-400"
+          },
         ].map(({ val, label, bg, text, sub }) => (
           <div key={label} className={`rounded-xl border px-3 py-2.5 ${bg}`}>
             <p className={`text-xl font-black ${text}`}>{val}</p>
@@ -98,7 +100,7 @@ function TaskCompletionChart() {
         <svg className="w-full h-full" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id="mgGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%"  stopColor="#2563eb" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#2563eb" stopOpacity="0.22" />
               <stop offset="90%" stopColor="#2563eb" stopOpacity="0.01" />
             </linearGradient>
           </defs>
@@ -157,8 +159,8 @@ function TaskCompletionChart() {
           <div
             className="absolute pointer-events-none bg-slate-900 text-white rounded-xl px-3 py-2 shadow-2xl z-20 text-[10px] whitespace-nowrap"
             style={{
-              left:      `${(cx(hov) / VW) * 100}%`,
-              top:       `${(cy(pts[hov].val) / VH) * 100}%`,
+              left: `${(cx(hov) / VW) * 100}%`,
+              top: `${(cy(pts[hov].val) / VH) * 100}%`,
               transform: "translateX(-50%) translateY(-120%)",
             }}
           >
@@ -182,17 +184,17 @@ function TaskCompletionChart() {
 export default function ManagerDashboardPage() {
   // Modal State Management
   const [isEmployeeOpen, setIsEmployeeOpen] = useState(false);
-  const [isTaskOpen, setIsTaskOpen]         = useState(false);
-  const [isProjectOpen, setIsProjectOpen]   = useState(false);
+  const [isTaskOpen, setIsTaskOpen] = useState(false);
+  const [isProjectOpen, setIsProjectOpen] = useState(false);
 
   return (
     <div className="w-full bg-[#f8faff] min-h-screen px-8 py-10 font-sans text-slate-900">
       {/* Upper Brand Action Row */}
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-900">Executive Overview</h1>
+          <h1 className="text-3xl font-black tracking-tight text-slate-900">Good Morning, Jordan</h1>
           <p className="text-sm text-slate-500 mt-1 font-medium">
-            Real-time performance metrics and strategic operational health.
+            Here's an overview of your team's performance.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -273,21 +275,21 @@ export default function ManagerDashboardPage() {
             <p className="text-xs text-slate-400">Direct operational management tools.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button 
+            <button
               onClick={() => setIsEmployeeOpen(true)}
               className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-3 rounded-xl shadow-md shadow-blue-500/10 flex items-center gap-2 transition-colors"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20h10a4 4 0 00-4-4H5a4 4 0 00-4 4z" /></svg>
               Add Employee
             </button>
-            <button 
+            <button
               onClick={() => setIsProjectOpen(true)}
               className="bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition-colors"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
               Create Project
             </button>
-            <button 
+            <button
               onClick={() => setIsTaskOpen(true)}
               className="bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition-colors"
             >
@@ -383,8 +385,8 @@ function AnimatedRadialMeter({ targetPercentage, valueLabel, subLabel }) {
         {/* Background track circle */}
         <circle cx="80" cy="80" r={radius} stroke="#e2e8f0" strokeWidth={strokeWidth} fill="transparent" />
         {/* Animated dynamic arc layer */}
-        <circle 
-          cx="80" cy="80" r={radius} 
+        <circle
+          cx="80" cy="80" r={radius}
           stroke="#2563eb" strokeWidth={strokeWidth} fill="transparent"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
