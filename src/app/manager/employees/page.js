@@ -121,7 +121,7 @@ const EmployeesPage = () => {
             onClick={() => setIsAddEmployeeOpen(true)}
             className="px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition shadow-sm flex items-center gap-1.5"
           >
-            <span className="text-base font-medium">+</span> Add Employee
+             Invite People
           </button>
         </div>
       </div>
@@ -143,7 +143,8 @@ const EmployeesPage = () => {
 
       {/* Employees Table Card */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto\">\n          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="overflow-x-auto\">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[10px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">
                 <th className="py-3 sm:py-4 px-3 sm:px-6">Employee Name</th>

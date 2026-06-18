@@ -7,7 +7,7 @@ import { NotificationProvider } from "../../components/NotificationContext";
 const ManagerLayout = ({ children }) => {
   return (
     <NotificationProvider>
-      <div className="h-screen bg-slate-50 flex flex-col overflow-hidden">
+      <div className="h-screen bg-mesh flex flex-col overflow-hidden">
         <Navbar />
         <div className="flex flex-1 overflow-hidden">
           <Sidebar />
